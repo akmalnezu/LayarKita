@@ -1,5 +1,18 @@
+/**
+ * ============================================================================
+ * [main.css] STYLESHEET GLOBAL & KONFIGURASI TEMA TAILWIND CSS V4
+ * ============================================================================
+ * File ini berfungsi untuk:
+ * 1. Mengaktifkan seluruh utility class Tailwind CSS v4 (`@import "tailwindcss";`).
+ * 2. Mendefinisikan token warna & font khas tema gelap LayarKita (`@theme`).
+ * 3. Menyediakan efek visual khusus: tekstur film-grain, glassmorphism navbar,
+ *    efek glow & shimmer poster, transisi pindah halaman, dan scrollbar gelap.
+ * ============================================================================
+ */
+
 @import "tailwindcss";
 
+/* Token warna & tipografi utama LayarKita */
 @theme {
   --color-lk-bg: #090b0e;
   --color-lk-nav: #10141b;
@@ -16,6 +29,7 @@
   --font-display: "Space Grotesk", "Inter", system-ui, sans-serif;
 }
 
+/* Pengaturan dasar halaman & tampilan scrollbar gelap */
 @layer base {
   html {
     scroll-behavior: smooth;
@@ -24,7 +38,6 @@
     font-family: var(--font-sans);
   }
 
-  /* Custom subtle dark scrollbar */
   ::-webkit-scrollbar {
     width: 8px;
     height: 8px;
@@ -41,18 +54,20 @@
   }
 }
 
-/* Creative cinema film-grain overlay & ambient glow utilities */
+/* Pola titik halus (film-grain) di latar belakang utama */
 .lk-film-grain {
   background-image: radial-gradient(rgba(194, 240, 102, 0.05) 1px, transparent 0);
   background-size: 28px 28px;
 }
 
+/* Efek kaca buram (glassmorphism) untuk Navbar & Mobile Bottom Nav */
 .lk-glass {
   background: rgba(16, 20, 27, 0.78);
   backdrop-filter: blur(18px);
   -webkit-backdrop-filter: blur(18px);
 }
 
+/* Efek angkat & cahaya hijau halus saat kartu film di-hover */
 .lk-card-glow {
   transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
     box-shadow 0.35s cubic-bezier(0.22, 1, 0.36, 1),
@@ -64,6 +79,7 @@
   box-shadow: 0 18px 40px -16px rgba(194, 240, 102, 0.16);
 }
 
+/* Animasi kilauan cahaya menyapu poster saat kartu di-hover */
 @keyframes shimmerBeam {
   0% {
     transform: translateX(-120%) skewX(-18deg);
@@ -91,7 +107,7 @@
   animation: shimmerBeam 0.85s ease forwards;
 }
 
-/* Page transitions */
+/* Animasi transisi halus saat berpindah halaman (router-view) */
 .page-fade-enter-active,
 .page-fade-leave-active {
   transition: opacity 0.22s ease, transform 0.22s ease;
@@ -105,7 +121,7 @@
   transform: translateY(-6px);
 }
 
-/* Hide horizontal scrollbar on mobile strips */
+/* Menyembunyikan scrollbar pada baris pil horizontal di Mobile/Tablet */
 .no-scrollbar::-webkit-scrollbar {
   display: none;
 }

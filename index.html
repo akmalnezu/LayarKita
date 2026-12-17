@@ -1,15 +1,21 @@
+<!-- [index.html] Dokumen HTML utama (entry point browser) untuk memuat font, ikon Font Awesome, dan wadah #app tempat Vue 3 berjalan. -->
 <!DOCTYPE html>
 <html lang="id" class="dark">
   <head>
     <meta charset="UTF-8" />
+    <!-- Agar tampilan responsif menyesuaikan lebar layar Mobile, Tablet, dan Desktop -->
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>LayarKita — Katalog Film & Rating Komunitas</title>
+
+    <!-- Google Fonts: Inter (teks isi) & Space Grotesk (judul / display) -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap"
       rel="stylesheet"
     />
+
+    <!-- Font Awesome 6: pustaka ikon UI (bintang, bookmark, pencarian, dadu, dll.) -->
     <link
       rel="stylesheet"
       href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
@@ -17,8 +23,13 @@
       referrerpolicy="no-referrer"
     />
   </head>
+
+  <!-- Latar gelap bawaan LayarKita & warna seleksi teks aksen hijau lime -->
   <body class="bg-[#090b0e] text-[#f5f7fa] antialiased selection:bg-[#c2f066] selection:text-[#11160d]">
+    <!-- Wadah utama tempat aplikasi Vue 3 di-mount oleh src/main.js -->
     <div id="app"></div>
+
+    <!-- Memanggil titik masuk JavaScript aplikasi -->
     <script type="module" src="/src/main.js"></script>
   </body>
 </html>
