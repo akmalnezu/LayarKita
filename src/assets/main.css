@@ -1,0 +1,115 @@
+@import "tailwindcss";
+
+@theme {
+  --color-lk-bg: #090b0e;
+  --color-lk-nav: #10141b;
+  --color-lk-surface: #13171d;
+  --color-lk-elevated: #181d25;
+  --color-lk-border: #292f38;
+  --color-lk-border-strong: #303642;
+  --color-lk-lime: #c2f066;
+  --color-lk-lime-dark: #151a11;
+  --color-lk-amber: #f7ba45;
+  --color-lk-text: #f5f7fa;
+  --color-lk-muted: #99a3b2;
+  --font-sans: "Inter", system-ui, -apple-system, sans-serif;
+  --font-display: "Space Grotesk", "Inter", system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: #090b0e;
+    color: #f5f7fa;
+    font-family: var(--font-sans);
+  }
+
+  /* Custom subtle dark scrollbar */
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #090b0e;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #232a35;
+    border-radius: 999px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #364152;
+  }
+}
+
+/* Creative cinema film-grain overlay & ambient glow utilities */
+.lk-film-grain {
+  background-image: radial-gradient(rgba(194, 240, 102, 0.05) 1px, transparent 0);
+  background-size: 28px 28px;
+}
+
+.lk-glass {
+  background: rgba(16, 20, 27, 0.78);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+}
+
+.lk-card-glow {
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.25s ease;
+}
+
+.lk-card-glow:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 18px 40px -16px rgba(194, 240, 102, 0.16);
+}
+
+@keyframes shimmerBeam {
+  0% {
+    transform: translateX(-120%) skewX(-18deg);
+  }
+  100% {
+    transform: translateX(220%) skewX(-18deg);
+  }
+}
+
+.lk-poster-shimmer::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.12),
+    transparent
+  );
+  transform: translateX(-120%) skewX(-18deg);
+  pointer-events: none;
+}
+
+.group:hover .lk-poster-shimmer::after {
+  animation: shimmerBeam 0.85s ease forwards;
+}
+
+/* Page transitions */
+.page-fade-enter-active,
+.page-fade-leave-active {
+  transition: opacity 0.22s ease, transform 0.22s ease;
+}
+.page-fade-enter-from {
+  opacity: 0;
+  transform: translateY(8px);
+}
+.page-fade-leave-to {
+  opacity: 0;
+  transform: translateY(-6px);
+}
+
+/* Hide horizontal scrollbar on mobile strips */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}

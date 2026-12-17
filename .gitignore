@@ -1,0 +1,16 @@
+# Dependencies
+node_modules/
+
+# Build output (dibangun otomatis oleh GitHub Actions)
+dist/
+
+# Local env & logs
+.env
+.env.local
+*.log
+
+# Editor / OS
+.DS_Store
+Thumbs.db
+.vscode/*
+!.vscode/extensions.json
